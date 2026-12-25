@@ -39,11 +39,29 @@ Chromeの新規タブページを、ドラッグ&ドロップでウィジェッ�
 | RSSフィード | 指定したRSS/Atomフィードの新着記事を表示 | 該当ホストへの通信 |
 | YouTube ミニプレーヤー | YouTube / YouTube Musicの再生を操作 | 該当ホストへの通信 |
 
+## インストール方法
+
+### Chrome Web Store（推奨）
+
+[Chrome Web Store](https://chromewebstore.google.com/detail/hhjgbgbnehbodbilpibfaiccpniimjaa) からインストールできます。Chromium系ブラウザ（Chrome、Edge、Braveなど）であれば動作します。
+
+### パッケージ化されていない拡張機能として読み込む（Releaseから）
+
+最新の開発版を試したい場合は、[Releases](../../releases) から配布用のzipをダウンロードして読み込むこともできます。
+
+1. [Releases](../../releases) ページから最新の `.zip` をダウンロードし、任意のフォルダに解凍する
+2. ブラウザで拡張機能の管理ページを開く（Chromeなら `chrome://extensions`、Edgeなら `edge://extensions`）
+3. 右上の「デベロッパーモード」をONにする
+4. 「パッケージ化されていない拡張機能を読み込む」をクリックし、手順1で解凍してできたフォルダ（`manifest.json` が直下にあるフォルダ）を選択する
+5. 拡張機能一覧に「AdvancedNewTab」が表示されれば完了
+
+コードを変更しながら試したい場合は、`pnpm build` で生成される `.output/chrome-mv3` フォルダを同様に読み込んでください（`pnpm dev` を使うと変更が自動的に反映されます）。
+
 ## Webブラウザ版（壁紙・スタートページ用途）
 
-拡張機能をインストールせず、ブラウザだけでダッシュボードを試せる静的サイト版も用意しています。
+拡張機能をインストールせず、ブラウザだけでダッシュボードを試せる静的サイト版も[公開しています](https://newtab.ny4n.net/app/)。
 `entrypoints/newtab` と全く同じアプリ（`widgets/`・`lib/`・`components/` を共有）を、拡張機能とは無関係な
-素のVite設定（`vite.web.config.ts`）でビルドし、[`site/app/`](site/app) に出力します。
+素のVite設定（`vite.web.config.ts`）でビルドし、`site/app/` に出力します。
 
 ```bash
 pnpm build:web
@@ -76,26 +94,8 @@ pnpm dev       # 開発モード（HMR付き）
 pnpm build     # 本番ビルド（.output/chrome-mv3 に出力）
 pnpm compile   # 型チェックのみ
 pnpm zip       # 配布用zipの作成
-pnpm build:web # Webブラウザ版のビルド（site/app/ に出力。下記参照）
+pnpm build:web # Webブラウザ版のビルド（site/app/ に出力。上記参照）
 ```
-
-## インストール方法
-
-### Chrome Web Store（推奨）
-
-[Chrome Web Store](https://chromewebstore.google.com/detail/hhjgbgbnehbodbilpibfaiccpniimjaa) からインストールできます。Chromium系ブラウザ（Chrome、Edge、Braveなど）であれば動作します。
-
-### パッケージ化されていない拡張機能として読み込む（Releaseから）
-
-最新の開発版を試したい場合は、[Releases](../../releases) から配布用のzipをダウンロードして読み込むこともできます。
-
-1. [Releases](../../releases) ページから最新の `.zip` をダウンロードし、任意のフォルダに解凍する
-2. ブラウザで拡張機能の管理ページを開く（Chromeなら `chrome://extensions`、Edgeなら `edge://extensions`）
-3. 右上の「デベロッパーモード」をONにする
-4. 「パッケージ化されていない拡張機能を読み込む」をクリックし、手順1で解凍してできたフォルダ（`manifest.json` が直下にあるフォルダ）を選択する
-5. 拡張機能一覧に「AdvancedNewTab」が表示されれば完了
-
-コードを変更しながら試したい場合は、`pnpm build` で生成される `.output/chrome-mv3` フォルダを同様に読み込んでください（`pnpm dev` を使うと変更が自動的に反映されます）。
 
 ## ライセンス
 
